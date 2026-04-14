@@ -116,8 +116,8 @@ public class NumericalIntegration {
         int start = Math.max(0, hist.size() - 5);
         for (int k = start; k < hist.size(); k++) {
             double[] r = hist.get(k);
-            String d = Double.isNaN(r[2]) ? "(начало)" : String.format("%.6e", r[2]);
-            System.out.printf("  %-10d  %-22.10f  %s%n", (int) r[0], r[1], d);
+            String d = Double.isNaN(r[2]) ? "(начало)" : String.format("%.4e", r[2]);
+            System.out.printf("  %-10d  %-22.4f  %s%n", (int) r[0], r[1], d);
         }
     }
 
@@ -132,7 +132,7 @@ public class NumericalIntegration {
         System.out.println("═".repeat(72));
         System.out.println("  ЧИСЛЕННОЕ ИНТЕГРИРОВАНИЕ   f(x) = ln²(x)/x   на [1; 5]");
         System.out.println("═".repeat(72));
-        System.out.printf("  Точный интеграл:    I = ln³(5)/3 = %.10f%n", I_exact);
+        System.out.printf("  Точный интеграл:    I = ln³(5)/3 = %.4f%n", I_exact);
         System.out.printf("  Заданная точность:  ε = %.0e%n%n", EPS);
 
         // Формулы оценки погрешностей (из теории):
@@ -171,7 +171,7 @@ public class NumericalIntegration {
             List<double[]> hist = new ArrayList<>();
             double[] res = runMethod(methods[idx], hist);
 
-            System.out.printf("  Всего итераций: %d   |   n = %d   |   h = %.6f%n%n",
+            System.out.printf("  Всего итераций: %d   |   n = %d   |   h = %.4f%n%n",
                     (int) res[3], (int) res[2], res[1]);
             System.out.println("  Последние 5 итераций (двойной пересчёт):");
             printLast5(hist);
@@ -183,9 +183,9 @@ public class NumericalIntegration {
             absErrs[idx] = Math.abs(results[idx] - I_exact);
             relErrs[idx] = absErrs[idx] / Math.abs(I_exact) * 100.0;
 
-            System.out.printf("%n  ► Результат:        I_h = %.10f%n", results[idx]);
-            System.out.printf("  ► Абс. погрешность: |I − I_h| = %.6e%n", absErrs[idx]);
-            System.out.printf("  ► Отн. погрешность: δ = %.6f %%%n", relErrs[idx]);
+            System.out.printf("%n  ► Результат:        I_h = %.4f%n", results[idx]);
+            System.out.printf("  ► Абс. погрешность: |I − I_h| = %.4e%n", absErrs[idx]);
+            System.out.printf("  ► Отн. погрешность: δ = %.4f %%%n", relErrs[idx]);
         }
 
         // ── Итоговая таблица ───────────────────────────────────────────────
@@ -196,7 +196,7 @@ public class NumericalIntegration {
         System.out.printf(fmt, "Метод", "I_h", "h", "n", "|I−I_h|", "δ, %");
         System.out.println("  " + "─".repeat(76));
         for (int idx = 0; idx < 5; idx++) {
-            System.out.printf("  %-14s  %-14.8f  %-10.6f  %-8d  %-12.2e  %-12.6f%n",
+            System.out.printf("  %-14s  %-14.4f  %-10.4f  %-8d  %-12.4e  %-12.4f%n",
                     shortNames[idx], results[idx], hFinals[idx],
                     nFinals[idx], absErrs[idx], relErrs[idx]);
         }
