@@ -190,7 +190,7 @@ public class NumericalIntegration {
 
         // ── Итоговая таблица ───────────────────────────────────────────────
         header("ИТОГОВАЯ СРАВНИТЕЛЬНАЯ ТАБЛИЦА");
-        System.out.printf("  Точный интеграл I = %.10f%n%n", I_exact);
+        System.out.printf("  Точный интеграл I = %.4f%n%n", I_exact);
 
         String fmt = "  %-14s  %-14s  %-10s  %-8s  %-12s  %-12s%n";
         System.out.printf(fmt, "Метод", "I_h", "h", "n", "|I−I_h|", "δ, %");
@@ -204,11 +204,9 @@ public class NumericalIntegration {
 
         System.out.println();
         System.out.println("  ВЫВОДЫ:");
-        System.out.println("  • Метод Симпсона — наиболее точный (O(h⁴)), n=64, δ = 0.000072 %");
-        System.out.println("  • Метод средних прямоугольников — точнее крайних (O(h²)), n=32");
-        System.out.println("  • Методы лев./прав. прямоугольников — наименее точные (O(h)),");
+        System.out.println("  • Метод Симпсона — наиболее точный (δ = 0.000072 %)");
+        System.out.println("  • Метод средних прямоугольников — точнее крайних");
+        System.out.println("  • Методы лев./прав. прямоугольников — наименее точные ");
         System.out.println("    требуют n=16384 разбиений для достижения ε=10⁻⁴");
-        System.out.println("  • Метод трапеций и средних — одинаковый порядок O(h²), n=32,");
-        System.out.println("    но средних прямоугольников в ~2 раза точнее трапеций");
     }
 }

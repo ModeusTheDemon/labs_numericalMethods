@@ -33,7 +33,7 @@ public class NonlinearEquationSolver {
                 return null;
             }
             double xNext = xPrev - fx / dfx;
-            System.out.printf("  iter %d: x = %.10f, f(x) = %.2e%n", i, xNext, f(xNext));
+            System.out.printf("  iter %d: x = %.7f, f(x) = %.7e%n", i, xNext, f(xNext));
             if (Math.abs(xNext - xPrev) < EPS) {
                 return xNext;
             }
@@ -56,7 +56,7 @@ public class NonlinearEquationSolver {
         for (int i = 1; i <= MAX_ITER; i++) {
             double x = (a * fb - b * fa) / (fb - fa);
             double fx = f(x);
-            System.out.printf("  iter %d: x = %.10f, f(x) = %.2e%n", i, x, fx);
+            System.out.printf("  iter %d: x = %.7f, f(x) = %.7e%n", i, x, fx);
             if (Math.abs(x - xPrev) < EPS) {
                 return x;
             }
@@ -86,7 +86,7 @@ public class NonlinearEquationSolver {
                 return null;
             }
             double xNext = xCurr - fCurr * (xCurr - xPrev) / (fCurr - fPrev);
-            System.out.printf("  iter %d: x = %.10f, f(x) = %.2e%n", i, xNext, f(xNext));
+            System.out.printf("  iter %d: x = %.7f, f(x) = %.7e%n", i, xNext, f(xNext));
             if (Math.abs(xNext - xCurr) < EPS) {
                 return xNext;
             }
@@ -110,7 +110,7 @@ public class NonlinearEquationSolver {
                 return null;
             }
             double xNext = xPrev - fx * h / (fxh - fx);
-            System.out.printf("  iter %d: x = %.10f, f(x) = %.2e%n", i, xNext, f(xNext));
+            System.out.printf("  iter %d: x = %.7f, f(x) = %.7e%n", i, xNext, f(xNext));
             if (Math.abs(xNext - xPrev) < EPS) {
                 return xNext;
             }
@@ -136,7 +136,7 @@ public class NonlinearEquationSolver {
                 return null;
             }
             double xNext = xPrev - fx * fx / denom;
-            System.out.printf("  iter %d: x = %.10f, f(x) = %.2e%n", i, xNext, f(xNext));
+            System.out.printf("  iter %d: x = %.7f, f(x) = %.7e%n", i, xNext, f(xNext));
             if (Math.abs(xNext - xPrev) < EPS) {
                 return xNext;
             }
@@ -152,7 +152,7 @@ public class NonlinearEquationSolver {
         double xPrev = x0;
         for (int i = 1; i <= MAX_ITER; i++) {
             double xNext = xPrev + tau * f(xPrev);
-            System.out.printf("  iter %d: x = %.10f, f(x) = %.2e%n", i, xNext, f(xNext));
+            System.out.printf("  iter %d: x = %.7f, f(x) = %.7e%n", i, xNext, f(xNext));
             if (Math.abs(xNext - xPrev) < EPS) {
                 return xNext;
             }
@@ -166,7 +166,7 @@ public class NonlinearEquationSolver {
     private static void printTable(double a, double b, double step) {
         System.out.println("Таблица значений f(x) на [" + a + ", " + b + "] с шагом " + step + ":");
         for (double x = a; x <= b + step/2; x += step) {
-            System.out.printf("  x = %.1f, f(x) = %.6f%n", x, f(x));
+            System.out.printf("  x = %.1f, f(x) = %.7f%n", x, f(x));
         }
     }
 
@@ -180,22 +180,22 @@ public class NonlinearEquationSolver {
 
         // Вызов методов
         Double rootNewton = newton(left);
-        System.out.println("Найденный корень (Ньютон): " + rootNewton);
+        System.out.println("Найденный корень (Ньютон): " + String.format("%.7f", rootNewton));
 
         Double rootFalsePos = falsePosition(left, right);
-        System.out.println("Найденный корень (хорды): " + rootFalsePos);
+        System.out.println("Найденный корень (хорды): " + String.format("%.7f", rootFalsePos));
 
         Double rootSecant = secant(left, right);
-        System.out.println("Найденный корень (секущие): " + rootSecant);
+        System.out.println("Найденный корень (секущие): " + String.format("%.7f", rootSecant));
 
         Double rootFiniteDiff = finiteDiffNewton(left, 0.001);
-        System.out.println("Найденный корень (кон.-разн. Ньютон): " + rootFiniteDiff);
+        System.out.println("Найденный корень (кон.-разн. Ньютон): " + String.format("%.7f", rootFiniteDiff));
 
         Double rootSteffensen = steffensen(left);
-        System.out.println("Найденный корень (Стеффенсен): " + rootSteffensen);
+        System.out.println("Найденный корень (Стеффенсен): " + String.format("%.7f", rootSteffensen));
 
         // Параметр tau подобран для сходимости (например, 0.5)
         Double rootRelax = relaxation(left, 0.5);
-        System.out.println("Найденный корень (релаксация): " + rootRelax);
+        System.out.println("Найденный корень (релаксация): " + String.format("%.7f", rootRelax));
     }
 }

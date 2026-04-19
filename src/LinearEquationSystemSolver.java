@@ -14,7 +14,7 @@ import java.util.*;
 public class LinearEquationSystemSolver {
 
     static final int N = 4;
-    static final double EPS = 1e-6;
+    static final double EPS = 1e-8;
     static final int MAX_ITER = 1000;
 
     static final double[][] A = {
@@ -65,7 +65,7 @@ public class LinearEquationSystemSolver {
         System.out.println("Получившаяся матрица: ");
         for (int i = 0; i < matrix.length; i++){
             for (int j = 0; j < matrix[i].length; j++){
-                System.out.printf(" %8.5f", matrix[i][j]);
+                System.out.printf(" %11.8f", matrix[i][j]);
                 System.out.print("|");
             }
             System.out.println();
@@ -122,7 +122,7 @@ public class LinearEquationSystemSolver {
             System.out.printf("  x[%d] = (%.6f) / %.6f = %.8f%n",
                     i+1, s + m[i][i]*x[i] - m[i][i]*x[i] + s*0 + m[i][N] - m[i][N] + s,
                     m[i][i], x[i]);
-            // simplified print
+
             System.out.printf("  x[%d] = %.8f%n", i+1, x[i]);
         }
         return x;
